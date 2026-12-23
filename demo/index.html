@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>いなりとおしゃべり 〜Live2D風ギャルゲー〜（単体デモ）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="mt" id="app">
+  <header class="topbar">
+    <div class="who">
+      <img id="who-face" alt="">
+      <div>
+        <h1>いなり</h1>
+        <p id="status">お話しできます</p>
+      </div>
+    </div>
+    <div class="affection" role="img" aria-label="好感度">
+      <span class="affection-heart">♥</span>
+      <span class="affection-bar"><span id="affection-fill"></span></span>
+      <span class="affection-num" id="affection-num">10</span>
+    </div>
+    <nav>
+      <button type="button" class="round" id="log-button" aria-label="これまでの会話">📜</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <div class="tachie-lean" id="lean">
+      <div class="tachie" id="tachie">
+        <div class="halo"></div>
+        <div class="faces" id="faces"></div>
+      </div>
+    </div>
+    <p class="said user-line" id="user-line" hidden></p>
+    <button type="button" class="dialogue" id="dialogue" aria-label="セリフ送り">
+      <span class="nameplate">いなり</span>
+      <span class="dialogue-text" id="dialogue-text"></span>
+      <span class="next-mark" id="next-mark" aria-hidden="true"></span>
+    </button>
+  </main>
+
+  <div class="choices-row" id="choices-row" hidden></div>
+
+  <div class="composer">
+    <form id="chat-form">
+      <input id="chat-input" type="text" placeholder="文字で話しかける（チャット反応モード）" autocomplete="off">
+      <button type="submit" class="round act" aria-label="送る">➤</button>
+    </form>
+  </div>
+
+  <div class="title-screen" id="title-screen">
+    <div class="title-inner">
+      <img class="title-face" id="title-face" alt="">
+      <p class="title-kicker">Live2D風ギャルゲー</p>
+      <h2 class="title-name">いなりとおしゃべり 〜Live2D風ギャルゲー〜</h2>
+      <p class="title-greeting">あいもふ、おかえり〜。今日はどんな話しよか？</p>
+      <button type="button" class="title-start" id="start-button">はじめから</button>
+      <p class="title-note">単体デモ：台本の会話と、文字入力への反応（チャット反応モード）が試せます</p>
+    </div>
+  </div>
+
+  <div class="panel-wrap" id="log-panel" hidden>
+    <div class="scrim" id="log-close-bg"></div>
+    <section class="panel">
+      <header><h2>これまでの会話</h2><button type="button" class="round" id="log-close" aria-label="閉じる">✕</button></header>
+      <div class="panel-body" id="log-body"></div>
+    </section>
+  </div>
+</div>
+<script src="faces-data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
